@@ -1,0 +1,401 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. */
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Enhanced Time Travel Theme Animations */
+@keyframes twinkle {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes time-portal {
+  0% { transform: rotate(0deg) scale(1); opacity: 0.3; }
+  50% { transform: rotate(180deg) scale(1.2); opacity: 0.6; }
+  100% { transform: rotate(360deg) scale(1); opacity: 0.3; }
+}
+
+@keyframes time-particles {
+  0% { transform: translateY(100vh) translateX(0px); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+}
+
+@keyframes time-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(34, 211, 238, 0.4), 0 0 40px rgba(34, 211, 238, 0.2); }
+  50% { box-shadow: 0 0 30px rgba(34, 211, 238, 0.6), 0 0 60px rgba(34, 211, 238, 0.3); }
+}
+
+@keyframes floating-ring {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.3; }
+  50% { transform: scale(1.1) rotate(180deg); opacity: 0.6; }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce-subtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Star field for cosmic background */
+.stars {
+  width: 1px;
+  height: 1px;
+  background: transparent;
+  box-shadow: 
+    178px 631px #fff, 1240px 771px #fff, 1621px 1133px #fff,
+    1900px 1333px #fff, 679px 838px #fff, 1450px 1760px #fff,
+    85px 1409px #fff, 1851px 1328px #fff, 1284px 1022px #fff,
+    1025px 1516px #fff, 1968px 1831px #fff, 1739px 1925px #fff,
+    1967px 1555px #fff, 1250px 1940px #fff, 1806px 1852px #fff,
+    1128px 1339px #fff, 1735px 1387px #fff, 1264px 1394px #fff,
+    1823px 1664px #fff, 1284px 1692px #fff, 1676px 1648px #fff,
+    745px 1756px #fff, 635px 1585px #fff, 1495px 1218px #fff,
+    1862px 1041px #fff, 1685px 1328px #fff, 1139px 1962px #fff,
+    1882px 1614px #fff, 1102px 1187px #fff, 1991px 1964px #fff,
+    1268px 1762px #fff, 1294px 1735px #fff, 1677px 1410px #fff,
+    1840px 1672px #fff, 976px 1646px #fff, 1254px 1464px #fff,
+    1153px 1696px #fff, 1945px 1416px #fff, 1030px 1652px #fff,
+    1945px 1228px #fff, 1686px 1614px #fff, 1679px 1925px #fff,
+    1840px 1767px #fff, 1516px 1774px #fff, 1607px 1852px #fff,
+    1945px 1931px #fff, 635px 1925px #fff, 1945px 1535px #fff,
+    1240px 1133px #fff, 1840px 1767px #fff, 1516px 1774px #fff;
+  animation: twinkle 4s infinite;
+}
+
+.stars2 {
+  width: 2px;
+  height: 2px;
+  background: transparent;
+  box-shadow: 
+    1240px 771px #fff, 1621px 1133px #fff, 1900px 1333px #fff,
+    679px 838px #fff, 1450px 1760px #fff, 85px 1409px #fff,
+    1851px 1328px #fff, 1284px 1022px #fff, 1025px 1516px #fff,
+    1968px 1831px #fff, 1739px 1925px #fff, 1967px 1555px #fff,
+    1250px 1940px #fff, 1806px 1852px #fff, 1128px 1339px #fff,
+    1735px 1387px #fff, 1264px 1394px #fff, 1823px 1664px #fff,
+    1284px 1692px #fff, 1676px 1648px #fff, 745px 1756px #fff,
+    635px 1585px #fff, 1495px 1218px #fff, 1862px 1041px #fff;
+  animation: twinkle 6s infinite;
+}
+
+.stars3 {
+  width: 3px;
+  height: 3px;
+  background: transparent;
+  box-shadow: 
+    1621px 1133px #fff, 1900px 1333px #fff, 679px 838px #fff,
+    1450px 1760px #fff, 85px 1409px #fff, 1851px 1328px #fff,
+    1284px 1022px #fff, 1025px 1516px #fff, 1968px 1831px #fff,
+    1739px 1925px #fff, 1967px 1555px #fff, 1250px 1940px #fff,
+    1806px 1852px #fff, 1128px 1339px #fff, 1735px 1387px #fff,
+    1264px 1394px #fff, 1823px 1664px #fff, 1284px 1692px #fff;
+  animation: twinkle 8s infinite;
+}
+
+/* Time portal effects */
+.time-portals {
+  width: 100px;
+  height: 100px;
+  position: absolute;
+  top: 20%;
+  right: 10%;
+  border: 2px solid rgba(34, 211, 238, 0.3);
+  border-radius: 50%;
+  animation: time-portal 15s infinite linear;
+}
+
+.time-portals::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  border: 1px solid rgba(147, 51, 234, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: time-portal 10s infinite linear reverse;
+}
+
+.time-portals::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(236, 72, 153, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: time-portal 8s infinite linear;
+}
+
+/* Time particles */
+.time-particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.time-particles::before,
+.time-particles::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: linear-gradient(45deg, #22d3ee, #a855f7);
+  border-radius: 50%;
+  animation: time-particles 8s infinite linear;
+}
+
+.time-particles::before {
+  left: 20%;
+  animation-delay: -2s;
+}
+
+.time-particles::after {
+  left: 80%;
+  animation-delay: -5s;
+}
+
+/* Floating capsule with time effects */
+.floating-capsule {
+  animation: float 6s ease-in-out infinite;
+}
+
+.floating-capsule-ring {
+  animation: floating-ring 8s ease-in-out infinite;
+}
+
+.time-glow {
+  animation: time-glow 3s ease-in-out infinite;
+}
+
+/* Interactive elements */
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+.animate-bounce-subtle {
+  animation: bounce-subtle 2s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Enhanced text visibility with time travel theme */
+.text-white {
+  color: #ffffff !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), 0 0 10px rgba(34, 211, 238, 0.2);
+}
+
+.text-blue-100 {
+  color: #dbeafe !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 0 8px rgba(34, 211, 238, 0.1);
+}
+
+.text-blue-200 {
+  color: #bfdbfe !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.text-cyan-300 {
+  color: #67e8f9 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), 0 0 10px rgba(103, 232, 249, 0.3);
+}
+
+.text-cyan-200 {
+  color: #a5f3fc !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), 0 0 8px rgba(165, 243, 252, 0.2);
+}
+
+.text-purple-300 {
+  color: #d8b4fe !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), 0 0 10px rgba(216, 180, 254, 0.3);
+}
+
+.text-green-300 {
+  color: #86efac !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), 0 0 10px rgba(134, 239, 172, 0.3);
+}
+
+.text-green-100 {
+  color: #dcfce7 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.text-green-200 {
+  color: #bbf7d0 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.text-yellow-300 {
+  color: #fde047 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), 0 0 10px rgba(253, 224, 71, 0.3);
+}
+
+.text-red-400 {
+  color: #f87171 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), 0 0 10px rgba(248, 113, 113, 0.3);
+}
+
+.text-gray-400 {
+  color: #9ca3af !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* Enhanced form inputs with time travel theme */
+.bg-gray-800\/50 {
+  background-color: rgba(31, 41, 55, 0.8) !important;
+  backdrop-filter: blur(10px);
+}
+
+.bg-gray-900\/80 {
+  background-color: rgba(17, 24, 39, 0.9) !important;
+  backdrop-filter: blur(15px);
+}
+
+/* Better placeholder text */
+.placeholder-gray-400::placeholder {
+  color: #9ca3af !important;
+  opacity: 0.8;
+}
+
+/* Pulse effect for special elements */
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Interactive hover effects */
+.hover-glow {
+  transition: all 0.3s ease;
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.4);
+  transform: translateY(-2px);
+}
